@@ -42,8 +42,7 @@ afzalkhan7867.github.io
 box-sizing: border-box;
 margin: 0;
 padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, 
-sans-serif;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 -webkit-tap-highlight-color: transparent;
 }
 body {
@@ -86,7 +85,8 @@ border-radius: 12px;
 }
 .app-header {
 display: flex;
-justify-content: space-between;align-items: center;
+justify-content: space-between;
+align-items: center;
 padding: 10px 24px;
 }
 .app-title {
@@ -129,7 +129,8 @@ font-weight: 500;
 .current-text {
 font-size: 48px;
 font-weight: 700;
-color: var(--text-primary);line-height: 1.1;
+color: var(--text-primary);
+line-height: 1.1;
 letter-spacing: -1px;
 }
 .keypad {
@@ -173,6 +174,7 @@ font-size: 26px;
 }
 .btn-op:hover {
 background-color: var(--btn-op-hover);
+}
 .btn-eq {
 background-color: var(--btn-eq-bg);
 color: #ffffff;
@@ -215,7 +217,8 @@ display: none;
 </div>
 <div class="app-header">
 <span class="app-title">Calculator</span>
-<button class="theme-toggle" id="themeBtn">Dark Mode</button></div>
+<button class="theme-toggle" id="themeBtn">Dark Mode</button>
+</div>
 <div class="display-container">
 <div class="history-text" id="historyDisplay"></div>
 <div class="current-text" id="currentDisplay">0</div>
@@ -258,7 +261,7 @@ this.shouldResetScreen = false;
 }
 delete() {
 if (this.shouldResetScreen) return;
-if (this.currentOperand.length === 1 || (this.currentOperand.length === 2&&this.currentOperand.startsWith('-'))) {
+if (this.currentOperand.length === 1 || (this.currentOperand.length === 2 && this.currentOperand.startsWith('-'))) {
 this.currentOperand = '0';
 } else {
 this.currentOperand = this.currentOperand.slice(0, -1);
@@ -269,11 +272,11 @@ if (this.shouldResetScreen) {
 this.currentOperand = '';
 this.shouldResetScreen = false;
 }
-if (number === '.'&&this.currentOperand.includes('.')) return;
-if (this.currentOperand === '0'&&number !== '.') {
+if (number === '.' && this.currentOperand.includes('.')) return;
+if (this.currentOperand === '0' && number !== '.') {
 this.currentOperand = number;
 } else {
-if (this.currentOperand.length>= 12) return;
+if (this.currentOperand.length >= 12) return;
 this.currentOperand += number;
 }
 }
@@ -301,7 +304,8 @@ case '+':
 computation = prev + current;
 break;
 case '-':
-computation = prev - current;break;
+computation = prev - current;
+break;
 case '×':
 computation = prev * current;
 break;
@@ -343,7 +347,8 @@ return integerDisplay;
 updateDisplay() {
 this.currentEl.innerText = this.formatDisplayNumber(this.currentOperand);
 const len = this.currentEl.innerText.length;
-this.currentEl.style.fontSize = len>11 ? '32px' : len>8 ? '40px' : '48px';if (this.operation != null) {
+this.currentEl.style.fontSize = len > 11 ? '32px' : len > 8 ? '40px' : '48px';
+if (this.operation != null) {
 this.historyEl.innerText = ${this.formatDisplayNumber(this.previousOperand)} ${this.operation};
 } else {
 this.historyEl.innerText = '';
@@ -353,39 +358,40 @@ this.historyEl.innerText = '';
 const historyDisplay = document.getElementById('historyDisplay');
 const currentDisplay = document.getElementById('currentDisplay');
 const calculator = new Calculator(historyDisplay, currentDisplay);
-document.querySelectorAll('[data-number]').forEach(btn =>{
-btn.addEventListener('click', () =>{
+document.querySelectorAll('[data-number]').forEach(btn => {
+btn.addEventListener('click', () => {
 calculator.appendNumber(btn.dataset.number);
 calculator.updateDisplay();
 });
 });
-document.querySelectorAll('[data-operator]').forEach(btn =>{
-btn.addEventListener('click', () =>{
+document.querySelectorAll('[data-operator]').forEach(btn => {
+btn.addEventListener('click', () => {
 calculator.chooseOperation(btn.dataset.operator);
 calculator.updateDisplay();
 });
 });
-document.querySelector('[data-action="equals"]').addEventListener('click', () =>{
+document.querySelector('[data-action="equals"]').addEventListener('click', () => {
 calculator.compute();
 calculator.updateDisplay();
 });
-document.querySelector('[data-action="clear"]').addEventListener('click', () =>{
+document.querySelector('[data-action="clear"]').addEventListener('click', () => {
 calculator.clear();
 calculator.updateDisplay();
 });
-document.querySelector('[data-action="delete"]').addEventListener('click', () =>{
+document.querySelector('[data-action="delete"]').addEventListener('click', () => {
 calculator.delete();
 calculator.updateDisplay();
 });
-document.querySelector('[data-action="percent"]').addEventListener('click', () =>{
+document.querySelector('[data-action="percent"]').addEventListener('click', () => {
 calculator.applyPercent();
 calculator.updateDisplay();
 });
-document.addEventListener('keydown', e =>{
-if ((e.key>= '0'&&e.key<= '9') || e.key === '.') {
+document.addEventListener('keydown', e => {
+if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
 calculator.appendNumber(e.key);
 } else if (e.key === '+' || e.key === '-') {
-calculator.chooseOperation(e.key);} else if (e.key === '*') {
+calculator.chooseOperation(e.key);
+} else if (e.key === '*') {
 calculator.chooseOperation('×');
 } else if (e.key === '/' || e.key === '÷') {
 e.preventDefault();
@@ -403,7 +409,7 @@ calculator.applyPercent();
 calculator.updateDisplay();
 });
 const themeBtn = document.getElementById('themeBtn');
-themeBtn.addEventListener('click', () =>{
+themeBtn.addEventListener('click', () => {
 const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 if (isDark) {
 document.documentElement.removeAttribute('data-theme');
@@ -424,3 +430,4 @@ setInterval(updateClock, 10000);
 </script>
 </body>
 </html>
+
