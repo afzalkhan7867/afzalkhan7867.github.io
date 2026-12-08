@@ -31,8 +31,3 @@ afzalkhan7867.github.io
         var n2 = parseFloat(document.getElementById('num2').value) || 0;
         document.getElementById('result').innerText = n1 + n2;
     }
-</script>
-
-</body>
-</html>
-
